@@ -58,10 +58,10 @@ export default function BeanToCup() {
       {/* Desktop Pinned Scroll Story (lg+) */}
       <div
         ref={pinRef}
-        className="hidden lg:flex lg:min-h-screen lg:items-center lg:py-16"
+        className="hidden lg:flex lg:h-screen lg:min-h-[640px] lg:items-center lg:pt-20 lg:pb-8"
       >
         <div className="mx-auto w-full max-w-7xl px-10">
-          <div className="grid items-center gap-14 lg:grid-cols-12">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
             {/* Left Story & Progress Column */}
             <div className="lg:col-span-6">
               <div className="mb-4 flex items-center gap-3">
@@ -139,7 +139,7 @@ export default function BeanToCup() {
 
             {/* Right Crossfading Image Stage */}
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-[#E6D3BA] shadow-[0_28px_70px_rgba(27,19,16,0.14)]">
+              <div className="relative mx-auto aspect-[4/5] max-h-[72vh] w-full overflow-hidden rounded-3xl bg-[#E6D3BA] shadow-[0_28px_70px_rgba(27,19,16,0.14)]">
                 {steps.map((step, idx) => {
                   const isActive = idx === activeIndex;
                   return (
@@ -177,50 +177,56 @@ export default function BeanToCup() {
         </div>
       </div>
 
-      {/* Mobile & Tablet Clean Vertical Story (< lg) */}
-      <div className="mx-auto max-w-4xl px-5 py-24 sm:px-8 lg:hidden">
-        <div className="mb-4 flex items-center gap-3">
+      {/* Mobile & Tablet Horizontal Swipe Story Deck (< lg) */}
+      <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 lg:hidden">
+        <div className="mb-3 flex items-center gap-3">
           <span className="h-[1px] w-8 bg-[#B8693A]" />
           <span className="text-xs font-medium tracking-[0.24em] uppercase text-[#B8693A]">
             From Bean to Cup
           </span>
         </div>
 
-        <SplitTextReveal
-          as="h2"
-          lines={['Six quiet steps', 'to a cleaner cup.']}
-          className="font-serif text-4xl leading-[1.1] font-light tracking-[-0.02em] text-[#1B1310] sm:text-5xl"
-        />
+        <div className="flex items-end justify-between gap-4">
+          <SplitTextReveal
+            as="h2"
+            lines={['Six quiet steps', 'to a cleaner cup.']}
+            className="font-serif text-3xl leading-[1.1] font-light tracking-[-0.02em] text-[#1B1310] sm:text-4xl"
+          />
+          <span className="shrink-0 text-[11px] font-medium tracking-[0.18em] uppercase text-[#B8693A]">
+            Swipe →
+          </span>
+        </div>
 
-        <div className="relative mt-12 space-y-10 border-l border-[#B8693A]/35 pl-6 sm:pl-8">
+        <div className="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:gap-5 sm:px-8">
           {steps.map((step) => (
             <motion.article
               key={step.number}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55 }}
-              className="relative"
+              transition={{ duration: 0.5 }}
+              className="flex w-[80vw] max-w-[330px] shrink-0 snap-center flex-col overflow-hidden rounded-2xl border border-[#1B1310]/10 bg-[#E6D3BA]/45 shadow-[0_14px_34px_rgba(27,19,16,0.08)] sm:w-[340px]"
             >
-              <span
-                aria-hidden="true"
-                className="absolute top-1.5 -left-[31px] h-3 w-3 rounded-full border-2 border-[#F5EDE1] bg-[#B8693A] sm:-left-[39px]"
-              />
-              <span className="text-xs font-medium tracking-[0.2em] uppercase text-[#B8693A]">
-                Step {step.number} · {step.subtitle}
-              </span>
-              <h3 className="mt-1 font-serif text-2xl font-medium text-[#1B1310]">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[#3A261C]/85">
-                {step.description}
-              </p>
-              <div className="mt-4 overflow-hidden rounded-2xl">
+              <div className="relative overflow-hidden">
                 <SmartImage
                   src={step.image}
                   alt={`${step.title} — ${step.subtitle}`}
                   aspectClass="aspect-[16/10]"
                 />
+                <span className="absolute top-3 left-3 rounded-full bg-[#1B1310]/85 px-3 py-1 text-[10px] font-medium tracking-[0.2em] uppercase text-[#E6D3BA]">
+                  {step.number} / 0{steps.length}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <span className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#B8693A]">
+                  {step.subtitle}
+                </span>
+                <h3 className="mt-1 font-serif text-2xl font-medium text-[#1B1310]">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#3A261C]/85">
+                  {step.description}
+                </p>
               </div>
             </motion.article>
           ))}

@@ -70,7 +70,13 @@ export default function SignatureMenu() {
           </div>
         </div>
 
-        {/* Cards Grid */}
+        {/* Mobile Swipe Cue */}
+        <div className="mt-7 flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#3A261C]/70 sm:hidden">
+          <span>{items.length} items in {activeCategory}</span>
+          <span className="text-[#B8693A]">Swipe →</span>
+        </div>
+
+        {/* Cards: Horizontal swipe-snap on mobile, responsive grid on sm+ */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
@@ -78,7 +84,7 @@ export default function SignatureMenu() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            className="no-scrollbar -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:mt-12 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-4"
           >
             {items.map((item, idx) => (
               <motion.article
@@ -96,7 +102,7 @@ export default function SignatureMenu() {
                       }
                 }
                 data-cursor="expand"
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#1B1310]/8 bg-[#F5EDE1] shadow-[0_12px_32px_rgba(27,19,16,0.06)] transition-shadow duration-300 hover:shadow-[0_22px_48px_rgba(27,19,16,0.12)]"
+                className="group flex w-[78vw] max-w-[300px] shrink-0 snap-center flex-col overflow-hidden rounded-2xl border border-[#1B1310]/8 bg-[#F5EDE1] shadow-[0_12px_32px_rgba(27,19,16,0.06)] transition-shadow duration-300 hover:shadow-[0_22px_48px_rgba(27,19,16,0.12)] sm:w-auto sm:max-w-none"
               >
                 <div className="relative overflow-hidden">
                   <SmartImage

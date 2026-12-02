@@ -81,8 +81,8 @@ export default function OurStory() {
               </p>
             </motion.div>
 
-            {/* Three subtle editorial pillars */}
-            <div className="mt-10 grid gap-6 border-t border-[#1B1310]/12 pt-8 sm:grid-cols-3">
+            {/* Three subtle editorial pillars — horizontal swipe on mobile, 3-col on sm+ */}
+            <div className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto border-t border-[#1B1310]/12 px-5 pt-7 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pt-8 sm:pb-0">
               {PILLARS.map((pillar, i) => (
                 <motion.div
                   key={pillar.title}
@@ -90,6 +90,7 @@ export default function OurStory() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.6, delay: 0.1 * i }}
+                  className="w-[74vw] max-w-[260px] shrink-0 snap-center rounded-2xl border border-[#1B1310]/8 bg-[#E6D3BA]/40 p-4 sm:w-auto sm:max-w-none sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0"
                 >
                   <span className="text-[11px] font-medium tracking-[0.2em] text-[#B8693A]">
                     0{i + 1}

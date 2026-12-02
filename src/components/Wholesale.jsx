@@ -78,11 +78,16 @@ export default function Wholesale({ onEnquire }) {
           {/* Right Column: Structured Benefits + CTA */}
           <div className="lg:col-span-7">
             <div className="rounded-3xl border border-[#F5EDE1]/10 bg-[#251A15]/85 p-7 sm:p-10">
-              <span className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#E6D3BA]/65">
-                Partner Advantages
-              </span>
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium tracking-[0.24em] uppercase text-[#E6D3BA]/65">
+                  Partner Advantages
+                </span>
+                <span className="text-[10px] tracking-[0.18em] uppercase text-[#B8693A] sm:hidden">
+                  Swipe →
+                </span>
+              </div>
 
-              <ul className="mt-6 divide-y divide-[#F5EDE1]/10">
+              <ul className="no-scrollbar -mx-2 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-2 sm:mx-0 sm:mt-6 sm:block sm:snap-none sm:divide-y sm:divide-[#F5EDE1]/10 sm:overflow-visible sm:px-0 sm:pb-0">
                 {SITE_CONFIG.wholesaleBenefits.map((benefit, idx) => (
                   <motion.li
                     key={benefit.title}
@@ -90,7 +95,7 @@ export default function Wholesale({ onEnquire }) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.5, delay: idx * 0.07 }}
-                    className="flex items-start gap-4 py-5 first:pt-2 last:pb-2"
+                    className="flex w-[76vw] max-w-[280px] shrink-0 snap-center items-start gap-3.5 rounded-2xl border border-[#F5EDE1]/10 bg-[#1B1310]/65 p-4 sm:w-auto sm:max-w-none sm:gap-4 sm:rounded-none sm:border-0 sm:bg-transparent sm:px-0 sm:py-5 sm:first:pt-2 sm:last:pb-2"
                   >
                     <span className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#B8693A]/60 bg-[#B8693A]/15 text-[#B8693A]">
                       <Check className="h-3.5 w-3.5" />

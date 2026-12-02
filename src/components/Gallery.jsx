@@ -6,9 +6,9 @@ import SplitTextReveal from './ui/SplitTextReveal';
 import SmartImage from './ui/SmartImage';
 
 const ASPECT_MAP = {
-  tall: 'aspect-[3/4]',
-  wide: 'aspect-[16/10]',
-  square: 'aspect-square',
+  tall: 'aspect-[4/5] sm:aspect-[3/4]',
+  wide: 'aspect-[4/5] sm:aspect-[16/10]',
+  square: 'aspect-[4/5] sm:aspect-square',
 };
 
 export default function Gallery() {
@@ -72,8 +72,14 @@ export default function Gallery() {
           </p>
         </div>
 
-        {/* Masonry Grid */}
-        <div className="mt-12 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
+        {/* Mobile Swipe Cue */}
+        <div className="mt-8 flex items-center justify-between text-[11px] tracking-[0.18em] uppercase text-[#3A261C]/70 sm:hidden">
+          <span>Tap any frame to zoom</span>
+          <span className="text-[#B8693A]">Swipe →</span>
+        </div>
+
+        {/* Horizontal swipe strip on mobile, Masonry Grid on sm+ */}
+        <div className="no-scrollbar -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:mt-12 sm:block sm:columns-2 sm:gap-5 sm:space-y-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:columns-3">
           {photos.map((photo, idx) => (
             <motion.button
               key={photo.id}
@@ -84,12 +90,12 @@ export default function Gallery() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, delay: (idx % 3) * 0.08 }}
               data-cursor="expand"
-              className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl bg-[#E6D3BA] text-left focus:outline-none"
+              className="group relative block w-[78vw] max-w-[300px] shrink-0 snap-center break-inside-avoid overflow-hidden rounded-2xl bg-[#E6D3BA] text-left focus:outline-none sm:w-full sm:max-w-none"
             >
               <SmartImage
                 src={photo.src}
                 alt={photo.alt}
-                aspectClass={ASPECT_MAP[photo.aspect] || 'aspect-[4/3]'}
+                aspectClass={ASPECT_MAP[photo.aspect] || 'aspect-[4/5] sm:aspect-[4/3]'}
                 imgClassName="transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#1B1310]/80 via-[#1B1310]/10 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
